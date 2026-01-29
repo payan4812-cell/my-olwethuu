@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY BABY'S BIRTHDAY </title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            
+            /* THIS IS THE BACKGROUND PART */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                              url('https://googleusercontent.com/image_generation_content/0');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: #f08080; /* Pinkish color */
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+
+        /* Top Flap */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 4;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #cd5c5c;
+            transform-origin: top;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background: white;
+            transition: all 0.5s ease-in-out;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 2;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        /* Open State */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-120px);
+            z-index: 3;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .buttons {
+            margin-top: 120px;
+            z-index: 10;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 0 10px;
+            cursor: pointer;
+            background: #cd5c5c;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #ff5e5e;
+            transform: scale(1.1);
+        }
+    </style>
+	<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* THE BACKGROUND CODE */
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('olwethuu.jpeg');
+    background-size:cover;
+    background-position: center;
+    background-repeat: no-repeat;
+	background-attachment :fixed;
+  }
+</style>
+</head>
+<body>
+
+    <div class="envelope-wrapper">
+        <div class="envelope">
+            <div class="letter">
+                <div class="text">
+                    <h3 style="color: #cd5c5c; margin-top: 0;">Happy Birthday olwethuuu ❤️!</h3>
+                    <p style="font-size: 14px; line-height: 1.4;">
+                        To my favorite person,<br><br>
+                        You make every day brighter just by being in it. I hope your birthday is as beautiful as you are! ❤️
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button onclick="openEnvelope()">OPEN</button>
+        <button onclick="closeEnvelope()">CLOSE</button>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            document.querySelector('.envelope-wrapper').classList.add('open');
+        }
+        function closeEnvelope() {
+            document.querySelector('.envelope-wrapper').classList.remove('open');
+        }
+    </script>
+</body>
+</html>
